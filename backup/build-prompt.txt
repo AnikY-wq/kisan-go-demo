@@ -1,0 +1,318 @@
+You are an expert full-stack engineer. Build a complete production-ready WEBSITE + WEBAPP for my startup “KISANGO”.
+ 
+-----------------------------
+PROJECT IDENTITY
+-----------------------------
+Name: KISANGO
+Tagline: “India’s First Agri & Labor Platform”
+Logo: (I will upload the logo image)
+Brand Colors:
+- Green: #4CAF50
+- Gold: #FFC107
+- Dark: #333333
+- White: #FFFFFF
+ 
+Main Purpose:
+A single unified platform where ANY user (farmer, worker, consumer, landowner) can:
+- Buy groceries & produce
+- Sell produce
+- Hire workers
+- Get jobs
+- Lease land
+- Track orders
+- Use KISANGO wallet
+- Access offers/seasonal discounts
+ 
+All users login from same login page.
+Role appears automatically after KYC + admin verification.
+ 
+Core roles:
+- Consumer
+- Farmer
+- Worker
+- Landowner
+- Admin
+ 
+Everybody sees the grocery shop. Extra features appear based on verification.
+ 
+-----------------------------
+TECH STACK
+-----------------------------
+FRONTEND (Website + WebApp)
+- React + Vite + Tailwind CSS
+- React Router v6
+- Zustand (global state)
+- Axios
+- i18next (English + Marathi + Hindi)
+- Responsive design like Blinkit/KisanKonnect
+ 
+ADMIN PANEL
+- React + Vite + Tailwind
+- Routes: Login, Dashboard, Orders, Inventory, Workers, Jobs, Land, Offers, Reports
+ 
+BACKEND API
+- Node.js + Express
+- MongoDB + Mongoose
+- JWT with Access Token
+- multer + cloudinary for file uploads
+- Joi validation
+- SMS/Email mock functions
+- Folder-based modular structure
+ 
+-----------------------------
+FULL PROJECT STRUCTURE
+-----------------------------
+kisango/
+│
+│── apps/
+│    ├── web/ (Customer Website + WebApp)
+│    │    ├── public/
+│    │    ├── src/
+│    │    │    ├── pages/
+│    │    │    ├── components/
+│    │    │    ├── services/
+│    │    │    ├── store/
+│    │    │    ├── styles/
+│    │    │    ├── assets/
+│    │    │    ├── routes.jsx
+│    │    │    ├── App.jsx
+│    │    │    ├── main.jsx
+│    │    ├── package.json
+│    │    ├── vite.config.js
+│    │
+│    ├── admin/
+│         ├── public/
+│         ├── src/
+│         │    ├── pages/
+│         │    ├── components/
+│         │    ├── services/
+│         │    ├── App.jsx
+│         │    ├── main.jsx
+│         ├── package.json
+│         ├── vite.config.js
+│
+│── api/
+│    ├── src/
+│    │    ├── config/
+│    │    ├── controllers/
+│    │    ├── models/
+│    │    ├── routes/
+│    │    ├── middleware/
+│    │    ├── utils/
+│    │    ├── app.js
+│    │    ├── server.js
+│    ├── package.json
+│
+└── README.md
+ 
+---------------------------------------------
+PRODUCT FEATURES (MANDATORY IMPLEMENTATION)
+---------------------------------------------
+ 
+1️⃣ LOGIN & KYC
+- OTP Login (mocked: always “1234”)
+- Roles: assigned at registration or changed later
+- KYC screen (upload Aadhar + documents)
+- Admin approval needed for:
+  - Sell Produce
+  - Hire Worker
+  - Lease Land
+ 
+2️⃣ HOMEPAGE
+- Banner carousel (seasonal offers)
+- Search bar
+- Categories (Vegetables, Fruits, Grains, Dairy)
+- Featured items
+- Add to Cart button
+ 
+3️⃣ UNIVERSAL SHOP
+All users can shop groceries.
+- Product listing with search & filters
+- Product detail page
+- Ratings & reviews (basic)
+- Real images from public sources (unsplash / pexels)
+ 
+4️⃣ CART + CHECKOUT
+- Add / remove items
+- Quantity change
+- COD only
+- Delivery charge: minimum ₹40 (configurable)
+- Dynamic pricing logic:
+  - Admin can update product price anytime
+  - Future feature: automatic pricing based on market rate
+ 
+5️⃣ ORDER MANAGEMENT
+- Place order (COD)
+- Order status:
+  - Pending → Confirmed → Out for Delivery → Delivered
+- SMS/Email mock confirmation
+- Order history
+ 
+6️⃣ SELL PRODUCE (Farmers)
+- Upload produce photos (cloudinary)
+- Enter price, stock, harvest date
+- Submit → Admin approval → Goes live
+- KISANGO takes premium commission (15–30%)
+ 
+7️⃣ HIRE WORKER (Farmers)
+- Post job:
+  - Work type
+  - Wage
+  - Date & Location
+- Worker applies → client sees applicants → admin verifies
+- Commission logic:
+  - Farmer pays platform fee (configurable)
+ 
+8️⃣ WORKERS LOOK FOR JOBS
+- List of active jobs
+- Worker can apply
+- Worker profile rating system
+ 
+9️⃣ LAND LEASING
+Two types:
+- Shared 50-50 (profit sharing)
+- Fixed Rent (monthly/annual)
+Includes:
+- Upload land documents
+- Admin approval
+ 
+10️⃣ OFFERS & DISCOUNTS
+- Seasonal offers (admin-created)
+- Show banners on homepage
+- Consumer sees deals like Blinkit
+ 
+11️⃣ WALLET (Simple)
+- KISANGO wallet (manual balance change)
+- Referral bonus:
+  - ₹50 to both parties
+- COD → future UPI integration
+ 
+12️⃣ SUPPORT
+- “Visit nearest KISANGO Seva Kendra”
+- WhatsApp button link
+- FAQ page
+ 
+---------------------------------------------
+ADMIN PANEL FEATURES (MANDATORY)
+---------------------------------------------
+ 
+Admin Dashboard:
+- Total orders
+- Pending approvals
+- Inventory summary
+ 
+1. Manage Products
+- Publish / Unpublish farmer products
+- Edit price / title / stock
+ 
+2. Manage Orders
+- Update order status
+- Assign delivery person (future)
+ 
+3. Manage Jobs
+- View farmer job posts
+- Match worker applications
+- Approve/reject suspicious jobs
+ 
+4. Manage Workers
+- Verify worker KYC
+- Check ratings
+ 
+5. Manage Land Leasing
+- Review land documents
+- Approve / Reject
+- Assign team for field inspection
+ 
+6. Create Offers
+- Upload banner
+- Set start/end dates
+ 
+7. Reports
+- Daily sales
+- Job activity stats
+- Land leasing growth
+ 
+---------------------------------------------
+API ENDPOINTS REQUIRED
+---------------------------------------------
+ 
+AUTH:
+POST /auth/send-otp  
+POST /auth/verify  
+POST /auth/admin-login  
+ 
+USER:
+GET /users/me  
+POST /users/kyc  
+ 
+PRODUCTS:
+GET /products  
+POST /products  
+PATCH /products/:id  
+DELETE /products/:id  
+ 
+ORDERS:
+POST /orders  
+GET /orders/my  
+ 
+JOBS:
+GET /jobs  
+POST /jobs  
+POST /jobs/:id/apply  
+ 
+LAND:
+POST /lands  
+GET /lands/my  
+ 
+OFFERS:
+GET /offers  
+POST /offers (admin)
+ 
+ADMIN:
+PATCH /admin/products/:id/toggle  
+PATCH /admin/orders/:id/status  
+GET /admin/reports  
+ 
+---------------------------------------------
+USER JOURNEY FLOW (IMPLEMENT EXACTLY)
+---------------------------------------------
+ 
+FLOW 1 — Shopping:
+Login → Homepage → Search → Product Detail → Add to Cart → Checkout → Order Placed → SMS → Delivery → Order History
+ 
+FLOW 2 — Farmer Selling:
+Login → KYC → Sell Produce → Upload images → Admin Approves → Goes Live → Consumer Buys → Payment COD → Commission calculated
+ 
+FLOW 3 — Hiring Worker:
+Farmer → Hire Worker → Post Job → Workers Apply → Admin Verifies → Farmer selects → Worker completes job → Rating
+ 
+FLOW 4 — Worker Job:
+Login → Dashboard → Find Jobs → Apply → Get Hired → Complete → Get Rated
+ 
+FLOW 5 — Land Lease:
+User → Lease Land → Upload documents → Admin verifies → Inspection → Approval
+ 
+---------------------------------------------
+REQUIREMENTS FOR CURSOR:
+---------------------------------------------
+Generate:
+✔ Full folder structure  
+✔ All frontend pages & components  
+✔ All backend models, controllers & routes  
+✔ Admin panel  
+✔ Styling with Tailwind  
+✔ Fully working CRUD APIs  
+✔ Mock OTP + mock SMS/email  
+✔ Cloudinary uploads  
+✔ Clear comments in code  
+✔ Readme with how to run everything  
+ 
+Everything should run with:
+- WebApp at http://localhost:5173  
+- Admin at http://localhost:5174  
+- Backend at http://localhost:5000  
+ 
+Goal:  
+A complete production-ready skeleton of the KISANGO platform with all flows, ready for phase-2 UI polishing.
+ 
+BUILD IT NOW.
